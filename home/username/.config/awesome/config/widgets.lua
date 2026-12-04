@@ -572,30 +572,4 @@ function widgets.create_dashboard_toggle()
 	return dashboard_icon_container
 end
 
---- Creates the Proton VPN status label, refreshed every second.
--- @return wibox.widget The VPN status container.
-function widgets.create_proton_vpn()
-	local vpn_status_container, vpn_status = create_label(nil, TEXT_FONT, nil, 'VPN Connection Status')
-
-	-- Left click opens the Proton VPN terminal client.
-	vpn_status_container:connect_signal('button::press', function(_, _, _, button)
-		if button == 1 then
-			spawn({ 'wezterm-gui', '-e', 'pvpn' })
-		end
-	end)
-
-	poller.every(1, function()
-		scripts.get_proton_vpn_info(function(status)
-			vpn_status.text = status
-			if status == '󰖂 ' then
-				vpn_status_container.fg = palette.mauve.hex
-			else
-				vpn_status_container.fg = palette.text.hex
-			end
-		end)
-	end)
-
-	return vpn_status_container
-end
-
 return widgets

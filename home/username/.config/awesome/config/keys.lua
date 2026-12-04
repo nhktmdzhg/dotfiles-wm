@@ -154,7 +154,7 @@ function keys.init(vars)
 			spawn({ 'wezterm-gui', '-e', 'helix' })
 		end),
 		key({ super }, 'c', function()
-			spawn({ 'equicord' })
+			spawn({ 'equibop' })
 		end),
 		-- Naughty toggle --
 		key({ super, ctrl }, 'n', function()

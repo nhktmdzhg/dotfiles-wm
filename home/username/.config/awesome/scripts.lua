@@ -225,31 +225,4 @@ function scripts.change_brightness(arg)
 	})
 end
 
---- Reports the Proton VPN connection state.
--- @param callback function(status) Server name when connected, otherwise the disconnected icon.
-function scripts.get_proton_vpn_info(callback)
-	local connected = false
-	local server_name
-
-	spawn.with_line_callback({ 'pvpnctl', 'status' }, {
-		stdout = function(line)
-			if line:match('Status:%s+Connected') then
-				connected = true
-			else
-				local server = line:match('Server:%s+(%S+)')
-				if server then
-					server_name = server
-				end
-			end
-		end,
-		output_done = function()
-			if connected then
-				callback(server_name or 'Connected')
-			else
-				callback('󰖂 ')
-			end
-		end,
-	})
-end
-
 return scripts

@@ -35,7 +35,6 @@ function wibar.init()
 		local arch_logo = widgets.create_arch_logo()
 		local window_name_container = widgets.create_window_name(s)
 		local battery_icon_container, battery_percent_container = widgets.create_battery()
-		local proton_vpn_status_container = widgets.create_proton_vpn()
 		local network_icon_container, network_status_container = widgets.create_network()
 		local volume_icon_container, volume_percent_container = widgets.create_volume()
 		local calendar_icon_container, date_widget_container, time_widget_container = widgets.create_calendar()
@@ -64,8 +63,6 @@ function wibar.init()
 				battery_icon_container,
 				simple_separator,
 				battery_percent_container,
-				simple_separator,
-				proton_vpn_status_container,
 				simple_separator,
 				network_icon_container,
 				simple_separator,
