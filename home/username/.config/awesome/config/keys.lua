@@ -148,13 +148,13 @@ function keys.init(vars)
 		key({ super, ctrl }, 'r', awesome.restart),
 		key({ super }, 'd', toggle_show_desktop),
 		key({ super }, 'b', function()
-			spawn({ 'firefox' })
+			spawn({ 'env', 'LD_PRELOAD=/usr/lib/liblotus-apphook.so', 'firefox' })
 		end),
 		key({ super }, 'n', function()
 			spawn({ 'wezterm-gui', '-e', 'helix' })
 		end),
 		key({ super }, 'c', function()
-			spawn({ 'equibop' })
+			spawn({ 'equicord' })
 		end),
 		-- Naughty toggle --
 		key({ super, ctrl }, 'n', function()

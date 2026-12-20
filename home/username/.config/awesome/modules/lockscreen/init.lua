@@ -6,11 +6,9 @@ local awful = require('awful')
 local gears = require('gears')
 local images = require('images')
 local mocha = require('mocha')
--- liblua_pam lives outside Lua's default search path.
-package.cpath = package.cpath .. ';/usr/lib/lua-pam/?.so'
 local naughty = require('naughty')
 local notifications = require('config.notifications')
-local pam = require('liblua_pam')
+local pam = require('modules.lockscreen.pam')
 local vars = require('config.vars')
 local wibox = require('wibox')
 
@@ -217,31 +215,28 @@ end
 
 --- Checks a password against PAM for the current user.
 -- @param password string Password typed by the user.
--- @return boolean|nil True on success, false on a PAM error, nil when pam exposes no auth function.
+-- @return boolean True on success.
 local function authenticate(password)
-	if not pam then
+	local call_ok, ok, err = pcall(pam.authenticate, password)
+
+	if not call_ok then
 		naughty.notification({
-			title = 'Cannot load PAM module',
+			title = 'PAM Error',
+			message = tostring(ok),
 			urgency = 'critical',
 		})
-		return true
+		return false
 	end
 
-	if pam.auth_current_user then
-		local ok, result = pcall(function()
-			return pam.auth_current_user(password)
-		end)
-
-		if not ok then
-			naughty.notification({
-				title = 'PAM Error',
-				urgency = 'critical',
-			})
-			return false
-		end
-
-		return result
+	if not ok and err then
+		naughty.notification({
+			title = 'PAM Error',
+			message = err,
+			urgency = 'critical',
+		})
 	end
+
+	return ok and true or false
 end
 
 --- Applies a message to every lock UI.
