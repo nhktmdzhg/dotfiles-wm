@@ -148,7 +148,7 @@ function keys.init(vars)
 		key({ super, ctrl }, 'r', awesome.restart),
 		key({ super }, 'd', toggle_show_desktop),
 		key({ super }, 'b', function()
-			spawn({ 'env', 'LD_PRELOAD=/usr/lib/liblotus-apphook.so', 'firefox' })
+			spawn({ 'firefox' })
 		end),
 		key({ super }, 'n', function()
 			spawn({ 'wezterm-gui', '-e', 'helix' })

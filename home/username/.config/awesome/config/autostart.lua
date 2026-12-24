@@ -45,7 +45,7 @@ function autostart.init()
 		'gdbus', 'wait', '--session', '--timeout', '10', 'org.kde.StatusNotifierWatcher'
 	}, function()
 		spawn({ 'xrdb', '-merge', os.getenv('HOME') .. '.Xresources' })
-		spawn_once('Discord', { 'equicord', '--disable-gpu', '--disable-gpu-compositing' })
+		spawn_once('Discord', { 'equicord' })
 		spawn_once('thunderbird', { 'thunderbird' })
 		spawn_once('mcontrolcenter', { 'mcontrolcenter' })
 		spawn_once('fcitx5', { 'fcitx5' })
